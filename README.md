@@ -80,6 +80,6 @@ Puede ser utilizado como material de apoyo complementario por estudiantes de asi
 Uso educativo. Material compartido exclusivamente con fines académicos.
 
 ---
-
 **Autor:** Miguel Angel Olivares Morales 
-**Fecha**  Ultima Modificacion 12-01-2026
+
+**Fecha:**  Ultima Modificacion 12-01-2026
