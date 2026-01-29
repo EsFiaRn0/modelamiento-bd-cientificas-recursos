@@ -1,0 +1,252 @@
+\documentclass{article}
+\usepackage{graphicx} 
+\usepackage{titling}
+\usepackage{geometry}
+\geometry{a4paper, margin=2cm}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{amsmath}
+
+% --- Encabezado y pie  ---
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\fancypagestyle{mipagestyle}{
+  \fancyhf{}
+  \fancyhead[L]{Ayudantía 2: Métrica de Kesh}
+  \fancyhead[R]{Miguel Ángel Olivares}
+  \fancyfoot[L]{Universidad de Santiago}
+  \fancyfoot[C]{\thepage}
+  \fancyfoot[R]{Agosto 2025}
+}
+\setlength{\headheight}{20pt}
+\setlength{\parindent}{0pt} 
+\setlength{\parskip}{1em}
+
+\begin{document}
+
+% --- Portada ---
+\begin{titlepage}
+    \noindent
+    \begin{minipage}{0.2\textwidth}
+        \includegraphics[width=2.5cm]{imagenes/Escudo_USACH.svg.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{1\textwidth}
+        \raggedright
+        {\Large \textbf{Universidad de Santiago de Chile}} \\[0.3cm]
+        {\large Facultad de Ciencias} \\[0.2cm]
+        {\normalsize Departamento de Matemáticas y Ciencias de la Computación}
+    \end{minipage}
+    
+    \vspace{4cm}
+    \begin{center}
+        {\huge \textbf{Ayudantía 2}} \\[0.6cm]
+        {\LARGE \textbf{Solucion de laboratorio}} \\[3cm]
+        
+        % Autor
+        {\Large Miguel Ángel Olivares Morales} \\[0.5cm]
+        {\large Septiembre 2025}
+    \end{center}
+    
+    \vfill
+    \begin{center}
+        \rule{0.7\textwidth}{0.4pt} \\[0.3cm]
+        {\small Santiago de Chile}
+    \end{center}
+\end{titlepage}
+% --- Fin portada ---
+
+\pagestyle{mipagestyle}
+
+\section{Problemática:}
+Los organizadores de un ciclo de conferencias científicas requieren gestionar la inscripción de los asistentes a los congresos y los pagos de las correspondientes inscripciones.
+
+Se aceptan diferentes formas de pago y también existen distintos tipos de asistentes.
+
+Para desarrollar una base de datos, se dispone de dos propuestas para dos posibles modelos conceptuales.
+
+\subsection*{Requerimientos}
+
+Se requiere:
+
+\begin{enumerate}[label=\arabic*.]
+    \item Gestionar los eventos, de los cuales se debe conocer su \textbf{id}, \textbf{nombre}, \textbf{fecha de inicio}, \textbf{tipo}, \textbf{duración} y \textbf{especialidad} (1400 pts.).
+    \item Gestionar los asistentes a cada uno de los eventos (1200 pts.).
+    \item Conocer el rol de los asistentes en los eventos (600 pts.).
+    \item Registrar los montos recaudados por las inscripciones en cada uno de los eventos (1400 pts.).
+    \item Conocer los ingresos que se obtienen por cada medio de pago (1000 pts.).
+\end{enumerate}
+
+\subsection*{Tarea}
+
+Aplique la métrica de Kesh a cada diagrama y proponga qué modelo se debe elegir.
+
+\subsection*{Diagramas}
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{imagenes/Diagrama1y2.png}
+    \caption{Diagrama de la problematica.}
+    \label{fig:placeholder}
+\end{figure}
+    
+\newpage
+\section{Solución.}
+\subsection*{Aspectos a Considerar}
+
+Al revisar el laboratorio, se identificaron varios problemas generales que conviene tener en cuenta:
+
+\begin{itemize}
+    \item \textbf{Total de puntaje en los requerimientos:} 
+    \[
+    1400 + 1200 + 600 + 1400 + 1000 = 5600 \text{ pts.}
+    \]
+
+    \item Las \textbf{subclases} en una \textbf{generalización} no se consideran entidades independientes.
+
+    \item En una \textbf{generalización}, el triángulo que representa la relación de herencia no se cuenta como relación.
+
+    \item En una \textbf{agregación}, ésta sí se considera como una entidad. Por ejemplo, en el Diagrama 1 hay una agregación que podría nombrarse como \textbf{Inscribe}, \textbf{rel\_inscribe} u otro nombre significativo.
+
+    \item Algunos atributos pueden no ser válidos para cierta entidad, ya que, dependiendo del contexto del problema, no tiene sentido incluirlos. Por ejemplo, el atributo como \textbf{país} no tiene sentido en nuestra problematica.
+
+    \item  No se justificaron los Factores Ontológicos, Indicadores globales, ect. pueden justificarlo dentro de del formulario de la metrica de kesh o dentro del informe.
+
+    \item Las interpretaciones proporcionadas son claras, sencillas y comprensibles para todo público.
+    
+\end{itemize}
+A continuación se muestra una posible solución de este laboratorio:
+
+\subsection*{Formulario de Metrica de kesh.}
+\subsection*{Diagrama 1}
+A continuación, se presentan los resultados obtenidos para el diagrama 1:
+
+\begin{table}[h!]
+\centering
+\begin{minipage}{0.3\textwidth}
+\centering
+\begin{tabular}{llc}
+\toprule
+\textbf{Código} & \textbf{Criterio} & \textbf{Valor} \\
+\midrule
+O1 & Adecuación al problema & 5.5 \\
+O2 & Validez & 5.8 \\
+O3 & Consistencia & 6.25 \\
+O4 & Concisión & 7.0 \\
+O5 & Completitud & 7.0 \\
+O6 & Cohesión & 6.57 \\
+O7 & Validez del contenido & 6.37 \\
+\bottomrule
+\end{tabular}
+\caption{Resultados de la métrica de Kesh para el Diagrama 1}
+\end{minipage}%
+\hfill
+\begin{minipage}{0.55\textwidth}
+\textbf{Justificación de los factores:}
+\begin{itemize}
+    \item \textbf{O1 - Adecuación:} Representa de manera más fiel el problema planteado.
+    \item \textbf{O2 - Validez:} La mayoría de las relaciones son correctas y bien justificadas.
+    \item \textbf{O3 - Consistencia:} Se observa coherencia en las entidades y sus atributos.
+    \item \textbf{O4 - Concisión:} El modelo es claro y evita redundancias innecesarias.
+    \item \textbf{O5 - Completitud:} Responde adecuadamente a todos los requerimientos planteados.
+    \item \textbf{O6 - Cohesión:} Las entidades están bien conectadas, con relaciones significativas.
+    \item \textbf{O7 - Validez del contenido:} Se mantiene información útil, sin atributos irrelevantes.
+\end{itemize}
+\end{minipage}
+\end{table}
+
+
+\underline{\textbf{Justificación:}} 
+El diagrama 1 muestra un desempeño equilibrado en todos los criterios, 
+con fortalezas en la \textbf{validez}, la \textbf{consistencia} 
+y la \textbf{validez del contenido}. 
+Aunque al inicio puede resultar confuso de interpretar, 
+logra un mejor uso de las generalizaciones y agregaciones, 
+lo que se traduce en un modelo más completo y claro.\\
+\newpage
+
+\subsection*{Diagrama 2}
+
+A continuación, se presentan los resultados obtenidos para el diagrama 2:
+
+\begin{table}[h!]
+\centering
+\begin{minipage}{0.3\textwidth}
+\centering
+\begin{tabular}{llc}
+\toprule
+\textbf{Código} & \textbf{Criterio} & \textbf{Valor} \\
+\midrule
+O1 & Adecuación al problema & 5.00 \\
+O2 & Validez & 3.80 \\
+O3 & Consistencia & 4.19 \\
+O4 & Concisión & 6.71 \\
+O5 & Completitud & 7.00 \\
+O6 & Cohesión & 6.25 \\
+O7 & Validez del contenido & 5.16 \\
+\bottomrule
+\end{tabular}
+\caption{Resultados de la métrica de Kesh para el Diagrama 2}
+\end{minipage}
+\hfill
+\begin{minipage}{0.55\textwidth}
+\small
+\textbf{Justificación:}
+\begin{itemize}
+    \item \textbf{O1:} El modelo es adecuado, aunque presenta limitaciones en la representación de algunos aspectos del dominio.
+    \item \textbf{O2:} La validez se ve afectada por relaciones poco claras o débilmente fundamentadas.
+    \item \textbf{O3:} Existen contradicciones menores entre elementos, reduciendo la consistencia global.
+    \item \textbf{O4:} El diagrama es conciso, evitando redundancias innecesarias.
+    \item \textbf{O5:} La completitud es alta, ya que se cubren la mayoría de los requerimientos planteados.
+    \item \textbf{O6:} Se evidencia una cohesión aceptable, aunque algunas conexiones podrían fortalecerse.
+    \item \textbf{O7:} El contenido es válido en gran parte, aunque incluye atributos de poca relevancia.
+\end{itemize}
+\end{minipage}
+\end{table}
+
+\underline{\textbf{Justificación:}}  
+El diagrama 2 presenta una adecuada representación del problema y responde 
+a las consultas planteadas, destacando en \textbf{completitud} y \textbf{cohesión}. 
+Sin embargo, se observan debilidades en la \textbf{validez}, 
+ya que el modelo no está completamente optimizado, 
+y en la \textbf{consistencia}, donde aparecen algunas inconsistencias. 
+
+\section*{Comparación entre Diagramas}
+Al comparar los dos diagramas se observan las siguientes diferencias:  
+\begin{itemize}
+    \item El diagrama 2 destaca en \textbf{completitud} (7.0) y \textbf{concisión} (6.71), 
+    pero presenta debilidades en \textbf{validez} (3.8) y \textbf{consistencia} (4.19). 
+    \item El diagrama 1 mantiene valores más equilibrados y superiores en general, 
+    con una mejor \textbf{validez} (5.8) y \textbf{consistencia} (6.25). 
+    \item La diferencia principal radica en que el 1 ofrece mayor claridad 
+    y adecuación a nivel técnico, mientras que el 2 responde de manera más simple pero con menor optimización. 
+\end{itemize}
+
+\section*{Conclusión}
+De acuerdo con la métrica de Kesh aplicada, se concluye que 
+\textbf{el Diagrama 1 es la mejor opción}, ya que presenta un 
+mejor balance en todos los factores evaluados. 
+Si bien el diagrama 2 logra responder al problema, 
+sus valores en \textbf{validez} y \textbf{consistencia} 
+indican debilidades importantes. 
+Por tanto, el modelo S1 es más recomendable para representar 
+la base de datos de forma clara, válida y consistente. 
+\newpage
+\section*{Anexo de formularios de la metrica de kesh}
+\subsection*{Diagrama 1}
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{imagenes/Diagrama1KESH.png}
+    \caption{Formulario del diagrama 1 de la metrica de kesh.}
+    \label{fig:placeholder}
+\end{figure}
+\newpage
+\subsection*{Diagrama 2}
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=1\linewidth]{imagenes/Diagrama2KESH.png}
+    \caption{Formulario del diagrama 2 de la metrica de kesh.}
+    \label{fig:placeholder}
+\end{figure}
+\end{document}
